@@ -1,0 +1,12 @@
+# ContainerShield configuration
+# Precedence: CLI flags > environment (CONTAINERSHIELD_*) > this file > defaults
+
+# Suppress findings below this severity (INFO, LOW, MEDIUM, HIGH, CRITICAL)
+min_severity: INFO
+
+# Exit non-zero when a finding at/above this severity is present
+fail_on: HIGH
+
+# Rule IDs to exclude from scanning (see `containershield rules`)
+exclude_rules: []
+  # - CS-DKR-006   # example: ignore missing HEALTHCHECK

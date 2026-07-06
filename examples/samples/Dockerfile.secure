@@ -1,0 +1,12 @@
+FROM python:3.11.9-slim@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl=7.88.1-10 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --chown=app:app app.py /app/app.py
+RUN adduser --disabled-password --gecos "" app
+USER app
+
+HEALTHCHECK --interval=30s CMD python -c "import sys; sys.exit(0)"
+CMD ["python", "/app/app.py"]

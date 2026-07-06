@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  web:
+    image: nginx:latest
+    privileged: true
+    network_mode: host
+    pid: host
+    user: root
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      DB_PASSWORD: sup3rS3cr3tValue123
+      API_KEY: AKIAIOSFODNN7EXAMPLE
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc:/host-etc
+    ports:
+      - "8080:80"

@@ -1,0 +1,17 @@
+# Run ContainerShield against a mounted project directory.
+#   docker compose run --rm containershield scan /project
+services:
+  containershield:
+    build: .
+    image: containershield:latest
+    read_only: true
+    network_mode: none
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "10001:10001"
+    volumes:
+      # Mount the code you want to scan read-only at /project.
+      - ./examples/samples:/project:ro
+    command: ["scan", "/project"]

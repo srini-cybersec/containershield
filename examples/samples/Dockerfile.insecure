@@ -1,0 +1,13 @@
+FROM python:latest
+
+ARG API_TOKEN=ghp_AbCdEfGh1234567890AbCdEfGh1234567890
+ENV AWS_SECRET=AKIAIOSFODNN7EXAMPLE
+
+RUN apt-get update && apt-get install -y curl sudo
+RUN curl https://get.example.com/install.sh | bash
+RUN chmod 777 /app
+
+ADD https://example.com/archive.tar.gz /tmp/
+EXPOSE 22
+
+CMD ["python", "app.py"]
